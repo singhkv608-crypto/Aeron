@@ -20,6 +20,7 @@ export const metadata: Metadata = {
     siteName: "Aeron.ai",
   },
   robots: { index: true, follow: true },
+  icons: [{ rel: "icon", url: "/favicon.png", sizes: "48x48" }],
 };
 
 export default function RootLayout({
