@@ -26,9 +26,8 @@ export default function Services() {
     <section
       id="services"
       className="relative px-6 py-20 md:px-10 lg:px-12 lg:py-28"
-      style={{ background: "#0a0b0d" }}
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-6xl">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -46,7 +45,7 @@ export default function Services() {
           </h2>
         </motion.div>
 
-        <div className="flex flex-col gap-10 sm:gap-12 lg:gap-16">
+        <div className="flex flex-col gap-4 sm:gap-6 lg:gap-8">
           {services.map((service, i) => (
             <motion.div
               key={service.number}
@@ -55,23 +54,23 @@ export default function Services() {
               viewport={{ once: true, margin: "-80px" }}
               transition={{
                 duration: 0.8,
-                delay: i * 0.1,
+                delay: i * 0.15,
                 ease: [0.16, 1, 0.3, 1],
               }}
             >
               <GlassCard
                 as="a"
                 href="#cta"
-                className="flex-col items-start gap-5 p-8 sm:flex-row sm:gap-14 sm:p-10 lg:gap-20 lg:p-12"
+                className="flex flex-col gap-4 px-8 py-8 sm:flex-row sm:items-start sm:gap-10 sm:px-10 sm:py-10 lg:gap-16 lg:px-12 lg:py-12"
               >
-                <span className="shrink-0 text-5xl font-bold leading-none tracking-tight text-accent sm:text-7xl lg:text-8xl">
+                <span className="shrink-0 text-6xl font-bold leading-none tracking-tight text-accent sm:text-7xl lg:text-8xl">
                   {service.number}
                 </span>
-                <div className="flex-1 sm:pt-1">
+                <div className="flex-1">
                   <h3 className="text-2xl font-semibold sm:text-3xl">
                     {service.title}
                   </h3>
-                  <p className="mt-3 max-w-lg text-secondary">
+                  <p className="mt-3 max-w-2xl text-lg leading-relaxed text-secondary">
                     {service.description}
                   </p>
                 </div>
