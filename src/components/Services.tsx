@@ -26,6 +26,7 @@ export default function Services() {
     <section
       id="services"
       className="relative px-6 py-20 md:px-10 lg:px-12 lg:py-28"
+      style={{ background: "#0a0b0d" }}
     >
       <div className="mx-auto max-w-7xl">
         <motion.div
@@ -33,7 +34,7 @@ export default function Services() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-16"
+          className="mb-12 sm:mb-16 lg:mb-20"
         >
           <span className="text-xs font-medium tracking-widest uppercase text-secondary">
             Services
@@ -45,7 +46,7 @@ export default function Services() {
           </h2>
         </motion.div>
 
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-10 sm:gap-12 lg:gap-16">
           {services.map((service, i) => (
             <motion.div
               key={service.number}
@@ -61,7 +62,7 @@ export default function Services() {
               <GlassCard
                 as="a"
                 href="#cta"
-                className="flex-col items-start gap-4 p-8 sm:flex-row sm:gap-12 sm:p-10 lg:gap-16 lg:p-12"
+                className="flex-col items-start gap-5 p-8 sm:flex-row sm:gap-14 sm:p-10 lg:gap-20 lg:p-12"
               >
                 <span className="shrink-0 text-5xl font-bold leading-none tracking-tight text-accent sm:text-7xl lg:text-8xl">
                   {service.number}
