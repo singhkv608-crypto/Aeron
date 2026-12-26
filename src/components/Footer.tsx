@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import Logo from "./Logo";
 import { useTilt } from "@/hooks/useTilt";
@@ -30,9 +31,9 @@ export default function Footer() {
             "0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.06)",
         }}
       >
-        <a href="#" className="shrink-0">
+        <Link href="/" className="shrink-0">
           <Logo className="h-8 w-auto" />
-        </a>
+        </Link>
 
         <div className="flex items-center gap-3 sm:absolute sm:left-1/2 sm:-translate-x-1/2">
           <a

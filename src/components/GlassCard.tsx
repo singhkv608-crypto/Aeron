@@ -14,6 +14,7 @@ interface GlassCardProps {
   as?: "div" | "a";
   href?: string;
   style?: React.CSSProperties;
+  interactive?: boolean;
 }
 
 export default function GlassCard({
@@ -22,6 +23,7 @@ export default function GlassCard({
   as = "div",
   href,
   style,
+  interactive = true,
 }: GlassCardProps) {
   const ref = useRef<HTMLDivElement>(null);
   const uid = useId();
@@ -113,9 +115,9 @@ export default function GlassCard({
     <Comp
       ref={ref as any}
       href={href}
-      onMouseMove={handleMouseMove}
-      onMouseEnter={handleEnter}
-      onMouseLeave={handleLeave}
+      onMouseMove={interactive ? handleMouseMove : undefined}
+      onMouseEnter={interactive ? handleEnter : undefined}
+      onMouseLeave={interactive ? handleLeave : undefined}
       className={`relative overflow-hidden rounded-[24px] will-change-transform ${className || ""}`}
       style={{
         transform,
@@ -126,11 +128,15 @@ export default function GlassCard({
         borderColor,
         ...style,
       }}
-      whileHover={{
-        boxShadow:
-          "0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(90,140,165,0.06)",
-        transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
-      }}
+      whileHover={
+        interactive
+          ? {
+              boxShadow:
+                "0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(90,140,165,0.06)",
+              transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] },
+            }
+          : undefined
+      }
     >
       <div className="pointer-events-none absolute inset-0 rounded-[23px] border border-white/[0.04]" />
 
@@ -139,7 +145,7 @@ export default function GlassCard({
         style={{ boxShadow: "inset 0 1px 0 rgba(255,255,255,0.06)" }}
       />
 
-      {!isTouch && (
+      {interactive && !isTouch && (
         <motion.div
           className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2"
           style={{
@@ -155,7 +161,7 @@ export default function GlassCard({
         />
       )}
 
-      {!isTouch && (
+      {interactive && !isTouch && (
         <motion.div
           className="pointer-events-none absolute inset-0"
           style={{
@@ -169,7 +175,7 @@ export default function GlassCard({
         />
       )}
 
-      {!isTouch && (
+      {interactive && !isTouch && (
         <svg
           className="pointer-events-none absolute inset-0 h-full w-full"
           style={{

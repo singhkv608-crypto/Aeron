@@ -1,17 +1,21 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import { useTilt } from "@/hooks/useTilt";
 
-const links = [
-  { label: "Philosophy", href: "#philosophy" },
-  { label: "Services", href: "#services" },
-  { label: "Why Aeron", href: "#why" },
+const sectionLinks = [
+  { label: "Philosophy", hash: "#philosophy" },
+  { label: "Services", hash: "#services" },
+  { label: "Why Aeron", hash: "#why" },
 ];
 
 export default function Nav() {
   const tilt = useTilt();
+  const pathname = usePathname();
+  const isHome = pathname === "/";
 
   return (
     <motion.header
@@ -35,20 +39,28 @@ export default function Nav() {
             "0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.06)",
         }}
       >
-        <a href="#" className="-ml-1 shrink-0">
+        <Link href="/" className="-ml-1 shrink-0">
           <Logo className="h-8 w-auto" />
-        </a>
+        </Link>
 
-        <div className="hidden items-center gap-10 md:flex">
-          {links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
+        <div className="hidden items-center gap-8 md:flex lg:gap-10">
+          {sectionLinks.map((link) => (
+            <Link
+              key={link.hash}
+              href={isHome ? link.hash : `/${link.hash}`}
               className="text-sm font-medium text-secondary transition-colors duration-300 hover:text-white"
             >
               {link.label}
-            </a>
+            </Link>
           ))}
+          <Link
+            href="/portfolio"
+            className={`text-sm font-medium transition-colors duration-300 hover:text-white ${
+              pathname === "/portfolio" ? "text-white" : "text-secondary"
+            }`}
+          >
+            Portfolio
+          </Link>
         </div>
 
         <a
