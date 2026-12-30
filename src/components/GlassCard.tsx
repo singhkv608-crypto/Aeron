@@ -161,7 +161,7 @@ export default function GlassCard({
         />
       )}
 
-      {interactive && !isTouch && (
+      {!isTouch && (
         <motion.div
           className="pointer-events-none absolute inset-0"
           style={{
@@ -175,7 +175,7 @@ export default function GlassCard({
         />
       )}
 
-      {interactive && !isTouch && (
+      {!isTouch && (
         <svg
           className="pointer-events-none absolute inset-0 h-full w-full"
           style={{
