@@ -17,7 +17,6 @@ export default function Footer() {
       className="relative z-40 mx-auto mb-8 mt-20 w-full max-w-4xl px-4 sm:px-6"
     >
       <motion.nav
-        ref={tilt.ref as any}
         onMouseMove={tilt.handleMouseMove}
         onMouseEnter={tilt.handleEnter}
         onMouseLeave={tilt.handleLeave}

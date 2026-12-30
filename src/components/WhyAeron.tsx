@@ -49,17 +49,7 @@ export default function WhyAeron() {
 
         <div className="grid gap-6 md:grid-cols-2">
           {principles.map((item, i) => (
-            <motion.div
-              key={item.title}
-              initial={{ opacity: 0, y: 32 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{
-                duration: 0.8,
-                delay: i * 0.1,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-            >
+            <div key={item.title}>
               <GlassCard className="h-full p-8 sm:p-10 lg:p-12">
                 <span className="text-xs font-medium tracking-widest text-accent">
                   0{i + 1}
@@ -71,7 +61,7 @@ export default function WhyAeron() {
                   {item.description}
                 </p>
               </GlassCard>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

@@ -47,18 +47,8 @@ export default function Philosophy() {
         </motion.div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {cards.map((card, i) => (
-            <motion.div
-              key={card.title}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{
-                duration: 0.8,
-                delay: i * 0.15,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-            >
+          {cards.map((card) => (
+            <div key={card.title}>
               <GlassCard className="p-8">
                 <span className="text-5xl font-bold text-white/[0.06]">
                   {card.number}
@@ -68,7 +58,7 @@ export default function Philosophy() {
                   {card.description}
                 </p>
               </GlassCard>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

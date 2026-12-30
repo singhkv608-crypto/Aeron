@@ -10,16 +10,16 @@ export default function CTA() {
       className="relative overflow-hidden px-6 py-20 md:px-10 lg:px-12 lg:py-32"
     >
       <div className="pointer-events-none absolute inset-0">
-        <div className="absolute top-1/2 left-1/2 h-[500px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/8 blur-[150px]" />
+        <div
+          className="absolute top-1/2 left-1/2 h-[900px] w-[1100px] -translate-x-1/2 -translate-y-1/2 rounded-full"
+          style={{
+            background:
+              "radial-gradient(closest-side, rgba(90,140,165,0.10), rgba(90,140,165,0.04) 45%, transparent 75%)",
+          }}
+        />
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-80px" }}
-        transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-        className="relative z-10 mx-auto max-w-4xl"
-      >
+      <div className="relative z-10 mx-auto max-w-4xl">
         <GlassCard className="px-8 py-16 text-center sm:px-14 sm:py-20 lg:px-20 lg:py-24">
           <span className="text-xs font-medium tracking-widest uppercase text-accent">
             Let&apos;s build
@@ -47,7 +47,7 @@ export default function CTA() {
             <div className="absolute inset-0 bg-accent opacity-0 transition-opacity duration-300 group-hover:opacity-10" />
           </motion.a>
         </GlassCard>
-      </motion.div>
+      </div>
     </section>
   );
 }

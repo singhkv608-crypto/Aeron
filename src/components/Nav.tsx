@@ -25,7 +25,6 @@ export default function Nav() {
       className="relative z-40 mx-auto mt-6 w-full max-w-4xl px-4 sm:px-6"
     >
       <motion.nav
-        ref={tilt.ref as any}
         onMouseMove={tilt.handleMouseMove}
         onMouseEnter={tilt.handleEnter}
         onMouseLeave={tilt.handleLeave}

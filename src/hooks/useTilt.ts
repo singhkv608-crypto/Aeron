@@ -1,14 +1,16 @@
 "use client";
 
-import { useCallback, useRef } from "react";
+import { useCallback } from "react";
 import { useMotionValue, useSpring, useTransform } from "framer-motion";
 
-export function useTilt() {
-  const isTouch =
-    typeof window !== "undefined"
-      ? window.matchMedia("(pointer: coarse)").matches
-      : false;
+function isCoarsePointer() {
+  return (
+    typeof window !== "undefined" &&
+    window.matchMedia("(pointer: coarse)").matches
+  );
+}
 
+export function useTilt() {
   const mouseX = useMotionValue(0.5);
   const mouseY = useMotionValue(0.5);
 
@@ -17,14 +19,10 @@ export function useTilt() {
   const scale = useSpring(1, { stiffness: 300, damping: 25 });
   const translateY = useSpring(0, { stiffness: 300, damping: 25 });
 
-  const ref = useRef<HTMLDivElement>(null);
-
   const handleMouseMove = useCallback(
-    (e: React.MouseEvent) => {
-      if (isTouch) return;
-      const el = ref.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
+    (e: React.MouseEvent<HTMLElement>) => {
+      if (isCoarsePointer()) return;
+      const rect = e.currentTarget.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width;
       const y = (e.clientY - rect.top) / rect.height;
       mouseX.set(x);
@@ -32,14 +30,14 @@ export function useTilt() {
       rotateX.set((y - 0.5) * -6);
       rotateY.set((x - 0.5) * 6);
     },
-    [isTouch],
+    [mouseX, mouseY, rotateX, rotateY],
   );
 
   const handleEnter = useCallback(() => {
-    if (isTouch) return;
+    if (isCoarsePointer()) return;
     scale.set(1.015);
     translateY.set(-4);
-  }, [isTouch]);
+  }, [scale, translateY]);
 
   const handleLeave = useCallback(() => {
     rotateX.set(0);
@@ -48,7 +46,7 @@ export function useTilt() {
     translateY.set(0);
     mouseX.set(0.5);
     mouseY.set(0.5);
-  }, []);
+  }, [mouseX, mouseY, rotateX, rotateY, scale, translateY]);
 
   const transform = useTransform(
     [rotateX, rotateY, scale, translateY],
@@ -56,5 +54,10 @@ export function useTilt() {
       `perspective(1200px) rotateX(${rx}deg) rotateY(${ry}deg) scale(${s}) translateY(${t}px)`,
   );
 
-  return { ref, style: { transform }, handleMouseMove, handleEnter, handleLeave };
+  return {
+    style: { transform },
+    handleMouseMove,
+    handleEnter,
+    handleLeave,
+  };
 }

@@ -46,18 +46,8 @@ export default function Services() {
         </motion.div>
 
         <div className="flex flex-col gap-4 sm:gap-6 lg:gap-8">
-          {services.map((service, i) => (
-            <motion.div
-              key={service.number}
-              initial={{ opacity: 0, y: 32 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-80px" }}
-              transition={{
-                duration: 0.8,
-                delay: i * 0.15,
-                ease: [0.16, 1, 0.3, 1],
-              }}
-            >
+          {services.map((service) => (
+            <div key={service.number}>
               <GlassCard
                 as="a"
                 href="#cta"
@@ -75,7 +65,7 @@ export default function Services() {
                   </p>
                 </div>
               </GlassCard>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
