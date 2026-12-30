@@ -88,6 +88,25 @@ const automations: Automation[] = [
       alt: "Behind the mechanics: Mailing and Event Creating Agent (Telegram Agent) workflow breakdown diagram explaining the Telegram trigger, Google Gemini chat model, simple memory, contact lookup, calendar event scheduling, email invite sending, and Telegram confirmation reply",
     },
   },
+  {
+    number: "04",
+    title: "Automated Gmail Support & RAG Knowledge-Base",
+    description:
+      "Polls incoming Gmail threads every minute, retrieves grounded FAQ and policy context from a Pinecone Assistant endpoint, polishes the reply into plain-text B2B copy, and dispatches the response automatically without hallucinations.",
+    workflowImage: {
+      image: "/portfolio/automation-04-workflow.png",
+      width: 1210,
+      height: 405,
+      alt: "n8n Automated Gmail Support workflow: Gmail trigger, Get a message, AI Agent1 with OpenRouter chat model and Pinecone tool, AI Agent with Google Gemini and send mail tool, then Send a message Gmail node",
+    },
+    mechanics: {
+      label: "Behind the mechanics",
+      image: "/portfolio/automation-04-behind-the-mechanics.png",
+      width: 3440,
+      height: 1152,
+      alt: "Behind the mechanics: Automated Gmail Support & Pinecone RAG Agent n8n workflow breakdown diagram showing Gmail trigger, message fetch, AI Agent1 RAG retrieval with OpenRouter and Pinecone tool, AI Agent B2B copywriter with Google Gemini and send mail tool, and Send a message Gmail step",
+    },
+  },
 ];
 
 const slideVariants: Variants = {
@@ -113,9 +132,11 @@ function AutomationCard({ item }: { item: Automation }) {
     const px = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
     const py = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
 
-    el.style.setProperty("--rx", `${(0.5 - py) * 4.5}deg`);
-    el.style.setProperty("--ry", `${(px - 0.5) * 5.5}deg`);
-    el.style.setProperty("--scale", "1.012");
+    el.style.setProperty("--rx", `${(0.5 - py) * 6}deg`);
+    el.style.setProperty("--ry", `${(px - 0.5) * 7}deg`);
+    el.style.setProperty("--tx", `${(px - 0.5) * 12}px`);
+    el.style.setProperty("--ty", `${(py - 0.5) * 12}px`);
+    el.style.setProperty("--scale", "1.02");
   };
 
   const handleVideoPointerLeave = (
@@ -124,6 +145,8 @@ function AutomationCard({ item }: { item: Automation }) {
     const el = event.currentTarget;
     el.style.setProperty("--rx", "0deg");
     el.style.setProperty("--ry", "0deg");
+    el.style.setProperty("--tx", "0px");
+    el.style.setProperty("--ty", "0px");
     el.style.setProperty("--scale", "1");
   };
 
@@ -155,9 +178,9 @@ function AutomationCard({ item }: { item: Automation }) {
             style={{
               transform: isPlaying
                 ? "none"
-                : "perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--scale, 1))",
+                : "perspective(900px) translate3d(var(--tx, 0px), var(--ty, 0px), 0) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--scale, 1))",
             }}
-            className="relative aspect-video w-full max-w-4xl overflow-hidden rounded-[16px] border border-white/[0.06] bg-black transition-[transform,border-color] duration-200 ease-out will-change-transform hover:border-white/[0.2]"
+            className="relative aspect-video w-full max-w-4xl overflow-hidden rounded-[16px] bg-black transition-transform duration-200 ease-out will-change-transform"
           >
             {isPlaying ? (
               <iframe
@@ -180,7 +203,7 @@ function AutomationCard({ item }: { item: Automation }) {
                   alt={`${item.title} video thumbnail`}
                   fill
                   sizes="(min-width: 1024px) 896px, 100vw"
-                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="object-cover"
                 />
 
                 <span className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/20 transition-colors duration-300 group-hover:from-black/60" />
