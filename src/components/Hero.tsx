@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import GlowOrbs from "./GlowOrbs";
 
@@ -55,12 +56,12 @@ export default function Hero() {
           >
             <span className="relative z-10">Book a Discovery Call</span>
           </a>
-          <a
-            href="#services"
+          <Link
+            href="/portfolio"
             className="inline-flex h-12 items-center justify-center rounded-full border border-white/[0.12] px-8 text-sm font-semibold text-white transition-all duration-300 hover:bg-white/5 sm:h-14 sm:px-10"
           >
             View Our Work
-          </a>
+          </Link>
         </motion.div>
       </div>
 

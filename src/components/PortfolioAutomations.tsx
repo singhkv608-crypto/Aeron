@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type PointerEvent as ReactPointerEvent } from "react";
 import Image from "next/image";
 import {
   AnimatePresence,
@@ -21,7 +21,7 @@ type AutomationImage = {
 type Automation = {
   number: string;
   title: string;
-  description: string;
+  description?: string;
   video?: {
     videoId: string;
     timestamp: string;
@@ -69,6 +69,25 @@ const automations: Automation[] = [
       alt: "Behind the mechanics: LinkedIn Content Creator Workflow Breakdown diagram showing the schedule trigger, Google Sheets topic row, three parallel Tavily article searches, merge node, editor and review agents, Telegram review, text classifier, revision agent, LinkedIn publishing, and sheet update steps",
     },
   },
+  {
+    number: "03",
+    title: "Mailing and Event Creating Agent (Telegram)",
+    description:
+      "Takes natural-language requests in Telegram, verifies contact emails in Google Sheets, books Google Calendar events, sends a single confirmation email with duplicate guardrails, and replies back naturally in Telegram.",
+    workflowImage: {
+      image: "/portfolio/automation-03-workflow.png",
+      width: 1365,
+      height: 629,
+      alt: "n8n Mailing and Event Creating Agent workflow: Telegram trigger connected to an AI Agent with Google Gemini, simple memory, Gmail send mail and mark-as-read tools, Google Sheets contact database, Google Calendar event creation, and a Telegram reply tool",
+    },
+    mechanics: {
+      label: "Behind the mechanics",
+      image: "/portfolio/automation-03-behind-the-mechanics.png",
+      width: 2916,
+      height: 1344,
+      alt: "Behind the mechanics: Mailing and Event Creating Agent (Telegram Agent) workflow breakdown diagram explaining the Telegram trigger, Google Gemini chat model, simple memory, contact lookup, calendar event scheduling, email invite sending, and Telegram confirmation reply",
+    },
+  },
 ];
 
 const slideVariants: Variants = {
@@ -84,6 +103,30 @@ const slideVariants: Variants = {
 function AutomationCard({ item }: { item: Automation }) {
   const [isPlaying, setIsPlaying] = useState(false);
 
+  const handleVideoPointerMove = (
+    event: ReactPointerEvent<HTMLDivElement>,
+  ) => {
+    if (isPlaying || event.pointerType === "touch") return;
+
+    const el = event.currentTarget;
+    const rect = el.getBoundingClientRect();
+    const px = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+    const py = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
+
+    el.style.setProperty("--rx", `${(0.5 - py) * 4.5}deg`);
+    el.style.setProperty("--ry", `${(px - 0.5) * 5.5}deg`);
+    el.style.setProperty("--scale", "1.012");
+  };
+
+  const handleVideoPointerLeave = (
+    event: ReactPointerEvent<HTMLDivElement>,
+  ) => {
+    const el = event.currentTarget;
+    el.style.setProperty("--rx", "0deg");
+    el.style.setProperty("--ry", "0deg");
+    el.style.setProperty("--scale", "1");
+  };
+
   return (
     <GlassCard interactive={false} className="p-4 sm:p-6 lg:p-8">
       <div className="flex flex-col items-center gap-8">
@@ -97,8 +140,25 @@ function AutomationCard({ item }: { item: Automation }) {
           </h2>
         </div>
 
+        {!item.video && item.description && (
+          <div className="flex w-full max-w-4xl flex-col items-center px-2 text-center sm:px-4">
+            <p className="max-w-3xl text-base leading-relaxed text-secondary">
+              {item.description}
+            </p>
+          </div>
+        )}
+
         {item.video && (
-          <div className="relative aspect-video w-full max-w-4xl overflow-hidden rounded-[16px] border border-white/[0.06] bg-black">
+          <div
+            onPointerMove={handleVideoPointerMove}
+            onPointerLeave={handleVideoPointerLeave}
+            style={{
+              transform: isPlaying
+                ? "none"
+                : "perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--scale, 1))",
+            }}
+            className="relative aspect-video w-full max-w-4xl overflow-hidden rounded-[16px] border border-white/[0.06] bg-black transition-[transform,border-color] duration-200 ease-out will-change-transform hover:border-white/[0.2]"
+          >
             {isPlaying ? (
               <iframe
                 src={`https://www.youtube-nocookie.com/embed/${item.video.videoId}?start=${item.video.startSeconds}&autoplay=1&rel=0`}
@@ -171,12 +231,15 @@ function AutomationCard({ item }: { item: Automation }) {
           </div>
         )}
 
-        <div className="flex w-full max-w-4xl flex-col items-center px-2 pb-2 text-center sm:px-4">
-          <p className="max-w-3xl text-base leading-relaxed text-secondary">
-            {item.description}
-          </p>
+        {item.video && (
+          <div className="flex w-full max-w-4xl flex-col items-center px-2 pb-2 text-center sm:px-4">
+            {item.description && (
+              <p className="max-w-3xl text-base leading-relaxed text-secondary">
+                {item.description}
+              </p>
+            )}
 
-          {item.video && (
+            {item.video && (
             <div className="mt-8 flex justify-center">
               {!isPlaying ? (
                 <button
@@ -202,8 +265,9 @@ function AutomationCard({ item }: { item: Automation }) {
                 </span>
               )}
             </div>
-          )}
-        </div>
+            )}
+          </div>
+        )}
 
         {item.mechanics && (
           <div className="flex w-full max-w-4xl flex-col items-center px-2 text-center sm:px-4">

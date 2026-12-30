@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import Image from "next/image";
 import ImageLightbox, { type ImageOrigin } from "./ImageLightbox";
 
@@ -27,11 +27,33 @@ export default function ZoomableImage({
   const [origin, setOrigin] = useState<ImageOrigin | null>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
+  const handlePointerMove = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    if (event.pointerType === "touch") return;
+
+    const el = event.currentTarget;
+    const rect = el.getBoundingClientRect();
+    const px = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+    const py = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
+
+    el.style.setProperty("--rx", `${(0.5 - py) * 4.5}deg`);
+    el.style.setProperty("--ry", `${(px - 0.5) * 5.5}deg`);
+    el.style.setProperty("--scale", "1.012");
+  };
+
+  const handlePointerLeave = (event: ReactPointerEvent<HTMLButtonElement>) => {
+    const el = event.currentTarget;
+    el.style.setProperty("--rx", "0deg");
+    el.style.setProperty("--ry", "0deg");
+    el.style.setProperty("--scale", "1");
+  };
+
   return (
     <>
       <button
         ref={buttonRef}
         type="button"
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
         onClick={() => {
           const rect = buttonRef.current?.getBoundingClientRect();
           if (rect) {
@@ -45,7 +67,11 @@ export default function ZoomableImage({
           setIsOpen(true);
         }}
         aria-label={ariaLabel}
-        className="group relative block w-full cursor-zoom-in overflow-hidden rounded-[16px] border border-white/[0.08] bg-black/40 transition-colors duration-300 hover:border-white/[0.2]"
+        style={{
+          transform:
+            "perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--scale, 1))",
+        }}
+        className="group relative block w-full cursor-zoom-in overflow-hidden rounded-[16px] border border-white/[0.08] bg-black/40 transition-[transform,border-color] duration-200 ease-out will-change-transform hover:border-white/[0.2]"
       >
         <Image
           src={src}
